@@ -23,7 +23,10 @@ DEAD -> QUEUED	                    later	    admin requeue
 
 ### Also Writes
 
-attempts, started_at, finished_at, last_error
+attempts, 
+started_at, 
+finished_at, 
+last_error
 
 Arrow	                        Also writes
 QUEUED -> RUNNING	            started_at, attempts + 1
