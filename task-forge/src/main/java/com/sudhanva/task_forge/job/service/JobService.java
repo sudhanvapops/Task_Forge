@@ -115,11 +115,11 @@ public class JobService {
             // the ThreaPoolExecutor later 
             // will replaces the dyied worker
             // thats why throwing the error again to crash the worker thread
+            // if the error is outof memeory
+            // logging it might cause anotehr outpf memory error
             log.error("Job {} failed", id, t);
             setStatus(id, JobStatus.CANCELLED);
-            if (t instanceof Error) {
-                throw t;
-            }
+            throw t;
         }
     }
 

@@ -1,4 +1,3 @@
-
 ### Worker Threads Global Failure Handling
 
 Failure classification (retryable vs permanent): decide in Block D.
