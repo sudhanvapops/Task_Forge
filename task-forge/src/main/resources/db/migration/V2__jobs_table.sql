@@ -9,6 +9,8 @@
 -- so here making it as TEXT + Constraint check
 
 
+-- Represents a particular job
+-- And its current state
 CREATE TABLE jobs (
     -- What the job is
     id UUID PRIMARY KEY,
@@ -18,7 +20,7 @@ CREATE TABLE jobs (
     max_attempts INTEGER NOT NULL,
 
     -- Current State
-    status VARCHAR(30) NOT NULL DEFAULT "QUEUED",
+    status VARCHAR(30) NOT NULL DEFAULT 'QUEUED',
     attempts INTEGER NOT NULL DEFAULT 0,
     -- eitther update from java or db trigger
     -- for now app managed
@@ -51,7 +53,7 @@ CREATE TABLE jobs (
         type IN (
             'ECHO'
         )
-    ),
+    )
 
 );
 
