@@ -132,6 +132,7 @@ public class JobService {
         return updated;
     }
 
+
     public Job getJob(UUID id) {
         Job job = store.findById(id).orElseThrow(
                 () -> new JobNotFoundException(id));
