@@ -5,7 +5,7 @@
 -- and job_types
 -- if we add enum
 -- make sure to covert in java
--- default enum, from java is mapped as VARCHAR
+-- default enum when saved as String, from java is mapped as VARCHAR
 -- so here making it as TEXT + Constraint check
 
 
@@ -17,7 +17,7 @@ CREATE TABLE jobs (
     type VARCHAR(50) NOT NULL,
     payload JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    max_attempts INTEGER NOT NULL,
+    max_attempts INTEGER NOT NULL DEFAULT 1,
 
     -- Current State
     status VARCHAR(30) NOT NULL DEFAULT 'QUEUED',
@@ -30,7 +30,7 @@ CREATE TABLE jobs (
     last_error VARCHAR(1000),
 
     -- Concurrency
-    version INTEGER NOT NULL DEFAULT 0,
+    version BIGINT NOT NULL DEFAULT 0,
 
 
     -- Constraints

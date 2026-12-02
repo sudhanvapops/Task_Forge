@@ -6,7 +6,7 @@ CREATE TABLE job_events (
     job_id UUID NOT NULL,
     from_status VARCHAR(30),
     to_status VARCHAR(30) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
 
     -- CONSTRAINTS
 
@@ -43,5 +43,11 @@ CREATE TABLE job_events (
 -- when a query hits for job life cycle it will be usefull
 -- job_id helps find events belonging to a particular job.
 -- created_at helps retrieve those events chronologically.
-CREATE INDEX idx_job_events_job_id_created_at 
-    ON (job_id,created_at);
+
+-- CREATE INDEX idx_job_events_job_id_created_at 
+--     ON job_events(job_id,created_at);
+-- we are not using above cause creat_at with now() will create
+-- time collsions, so ordering will tie break on id's
+
+CREATE INDEX idx_job_events_job_id_id
+        ON job_events (job_id, id);
