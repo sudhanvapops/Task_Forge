@@ -185,8 +185,8 @@ Jobs live in Postgres. Status changes follow **explicit, enforced rules**. Resta
 **Production** on state machines (you will enforce them everywhere later). **Intermediate** on optimistic locking.
 
 ### Micro-tasks
-- [ ] **B1 (1h)** Draw the state machine on paper: every state, every legal arrow, then list every **illegal** arrow (e.g. `SUCCEEDED → RUNNING`). Save to `docs/state-machine.md`.
-- [ ] **B2 (1h)** Flyway migration: `jobs` + `job_events` tables, with a CHECK constraint on `status`, and an index on `(status, created_at)`.
+- [X] **B1 (1h)** Draw the state machine on paper: every state, every legal arrow, then list every **illegal** arrow (e.g. `SUCCEEDED → RUNNING`). Save to `docs/state-machine.md`.
+- [X] **B2 (1h)** Flyway migration: `jobs` + `job_events` tables, with a CHECK constraint on `status`, and an index on `(status, created_at)`.
 - [ ] **B3 (1.5h)** `JobStatus` enum + `JobTransitions` class (single source of truth for legality). Unit-test every legal and every illegal transition.
 - [ ] **B4 (1.5h)** `JobRepository` + `JobService.transition(jobId, from, to)` that writes the job row **and** the `job_events` row in one transaction.
 - [ ] **B5 (1h)** Replace the in-memory map from Block A with Postgres. Executor now pulls from DB.
